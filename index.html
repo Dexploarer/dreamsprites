@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprite Studio - AI Sprite Generator & Game Dev Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <div class="logo-area">
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Sprite Studio logo">
+          <rect width="28" height="28" rx="6" fill="#7c3aed"/>
+          <text x="14" y="20" text-anchor="middle" fill="white" font-size="16" font-weight="800" font-family="Inter, sans-serif">S</text>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title"><strong>Sprite</strong> Studio</span>
+          <span class="logo-version">V2.0.0 PRO</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="#" class="nav-link" data-view="blog">Blog</a>
+        <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" class="nav-link discord-link">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M13.55 1.003A13.2 13.2 0 0 0 10.3 0a9.3 9.3 0 0 0-.42.86 12.3 12.3 0 0 0-3.76 0A9.3 9.3 0 0 0 5.7 0 13.2 13.2 0 0 0 2.44 1.003C.35 4.07-.22 7.06.07 10.01A13.4 13.4 0 0 0 4.12 12a10 10 0 0 0 .87-1.41 8.6 8.6 0 0 1-1.37-.66l.33-.26a9.5 9.5 0 0 0 8.1 0l.34.26c-.44.26-.9.48-1.38.66.25.5.54.97.87 1.41a13.4 13.4 0 0 0 4.05-1.99c.34-3.49-.57-6.45-2.38-9.007ZM5.35 8.2c-.78 0-1.42-.72-1.42-1.6s.62-1.6 1.42-1.6 1.43.72 1.42 1.6c0 .88-.63 1.6-1.42 1.6Zm5.3 0c-.78 0-1.42-.72-1.42-1.6s.62-1.6 1.42-1.6 1.43.72 1.42 1.6c0 .88-.62 1.6-1.42 1.6Z"/></svg>
+          Discord
+        </a>
+      </nav>
+    </div>
+    <div class="top-bar-right">
+      <button class="btn btn-ghost" id="noSourceBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        No Source
+      </button>
+      <button class="btn btn-outline" id="openSheetBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        Open Sheet
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP LAYOUT -->
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR (icon nav) -->
+    <aside class="left-sidebar">
+      <button class="sidebar-icon active" data-tool="home" title="Home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <div class="sidebar-divider"></div>
+      <button class="sidebar-icon" data-tool="move" title="Move Tool">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+      </button>
+      <button class="sidebar-icon ai-active" data-tool="ai" title="AI Generator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z"/></svg>
+        <span class="ai-dot"></span>
+      </button>
+      <button class="sidebar-icon" data-tool="pixelEdit" title="Pixel Editor">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="library" title="My Library">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v11z"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="testEnv" title="Test Environment">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="6" y2="12.01" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="12" r="1.5"/><line x1="10" y1="18" x2="10" y2="20"/><line x1="14" y1="18" x2="14" y2="20"/></svg>
+      </button>
+      <div class="sidebar-divider"></div>
+      <button class="sidebar-icon" data-tool="effects" title="Particle FX Engine">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="6" r="1.5"/><circle cx="12" cy="14" r="2.5"/><circle cx="6" cy="18" r="1"/><circle cx="18" cy="16" r="1.5"/><circle cx="14" cy="20" r="1"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="scene" title="Scene Composer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="14" x2="22" y2="14"/><line x1="8" y1="2" x2="8" y2="14"/><rect x="12" y="6" width="6" height="4" rx="1"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="procAnim" title="Animation Presets">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M12 6v6l4 2"/><path d="M16 2l2 2-2 2"/></svg>
+      </button>
+      <div class="sidebar-spacer"></div>
+      <button class="sidebar-icon" data-tool="hitbox" title="Hitbox Editor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" stroke="#ef4444"/><rect x="13" y="3" width="8" height="8" stroke="#3b82f6"/><rect x="3" y="13" width="8" height="8" stroke="#22c55e"/><circle cx="18" cy="18" r="3" stroke="#22c55e"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="stateMachine" title="State Machine">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><path d="M8 5h8M6.5 7.5l4 9M17.5 7.5l-4 9"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="tilemap" title="Tilemap Builder">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="templates" title="Animation Templates">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="rig" title="Skeletal Rig + IK">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><line x1="6" y1="12" x2="6" y2="5"/><circle cx="6" cy="4" r="1.5"/><line x1="12" y1="12" x2="9" y2="7"/><line x1="12" y1="12" x2="15" y2="7"/><line x1="6" y1="12" x2="6" y2="19"/><circle cx="6" cy="20" r="1.5"/><line x1="18" y1="12" x2="18" y2="19"/><circle cx="18" cy="20" r="1.5"/></svg>
+      </button>
+      <button class="sidebar-icon" data-tool="help" title="Help & Shortcuts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </button>
+    </aside>
+
+    <!-- LEFT PANEL (context-dependent) -->
+    <aside class="left-panel" id="leftPanel">
+      <!-- AI Generator Panel (default) -->
+      <div class="panel-content" id="aiPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">AI Generator</div>
+            <div class="panel-subtitle">NANOBANANA PRO</div>
+          </div>
+          <button class="panel-close" id="closePanelBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="ai-ready">
+          <div class="ai-sparkle-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5" opacity="0.5"><path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z"/></svg>
+          </div>
+          <div class="ai-ready-title">Ready to Create</div>
+          <div class="ai-ready-desc">Describe a character or object to generate a sprite sheet animation.</div>
+        </div>
+
+        <!-- Model Tier Selector -->
+        <div class="model-selector" id="modelSelector">
+          <div class="model-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 7h10M7 12h10M7 17h10"/></svg>
+            <span id="modelLabel">Pro Image Model</span>
+          </div>
+          <span class="quality-badge" id="qualityBadge">Best Quality</span>
+          <span class="credit-badge" id="creditBadge">2 credits</span>
+          <svg class="model-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <!-- Model Dropdown -->
+        <div class="model-dropdown hidden" id="modelDropdown">
+          <div class="model-option active" data-tier="pro">
+            <div class="model-option-name">Pro Image Model</div>
+            <div class="model-option-desc">Highest quality, NanoBanana Pro</div>
+            <span class="credit-badge">2 credits</span>
+          </div>
+          <div class="model-option" data-tier="fast">
+            <div class="model-option-name">Fast Image Model</div>
+            <div class="model-option-desc">Quick drafts, NanoBanana 2</div>
+            <span class="credit-badge">1 credit</span>
+          </div>
+        </div>
+
+        <div class="ai-options">
+          <!-- Style Selector -->
+          <div class="option-group">
+            <label class="option-group-label">Art Style</label>
+            <div class="style-selector" id="styleSelector">
+              <button class="style-btn active" data-style="pixel_art">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Pixel Art
+              </button>
+              <button class="style-btn" data-style="hand_drawn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                Hand-Drawn
+              </button>
+              <button class="style-btn" data-style="vector">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+                Vector
+              </button>
+              <button class="style-btn" data-style="retro_8bit">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m10-1h.01m-3 0h.01"/></svg>
+                8-bit Retro
+              </button>
+            </div>
+          </div>
+
+          <!-- Resolution Selector -->
+          <div class="option-group">
+            <label class="option-group-label">Resolution</label>
+            <div class="resolution-selector" id="resolutionSelector">
+              <button class="res-btn active" data-res="1k">1K</button>
+              <button class="res-btn" data-res="2k">2K</button>
+              <button class="res-btn" data-res="4k">4K</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="toggle-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z"/></svg>
+              Pro Animation
+            </label>
+            <div class="toggle active" data-toggle="proAnimation">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Image Upload -->
+        <div class="reference-upload" id="referenceUpload">
+          <label class="option-group-label" style="padding: 0 14px;">Reference Image (optional)</label>
+          <div class="reference-drop" id="referenceDrop">
+            <input type="file" id="referenceInput" accept="image/*" style="display:none">
+            <div class="reference-empty" id="referenceEmpty">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Drop or click to upload reference</span>
+            </div>
+            <div class="reference-preview hidden" id="referencePreview">
+              <img id="referenceImg" alt="Reference">
+              <button class="reference-remove" id="referenceRemove" title="Remove reference">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-input-area">
+          <textarea class="ai-textarea" id="aiPrompt" placeholder="Describe your sprite sheet... e.g., 'warrior character walk cycle, 4 frames, facing right'" rows="3"></textarea>
+          <div class="ai-input-actions">
+            <button class="icon-btn small" title="Upload reference image" id="refUploadBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+            <button class="btn btn-sm btn-primary" id="aiGenerateBtn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z"/></svg>
+              Generate
+            </button>
+          </div>
+        </div>
+        <!-- Generation Status -->
+        <div class="ai-status hidden" id="aiStatus">
+          <div class="ai-status-spinner"></div>
+          <span class="ai-status-text" id="aiStatusText">Generating sprite sheet...</span>
+        </div>
+        <div class="ai-upload-hint">Upload a reference image for consistent art style across generations.</div>
+        <!-- AI Scene Mode -->
+        <div class="ai-scene-mode">
+          <div class="ai-scene-toggle-row">
+            <label class="toggle-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="14" x2="22" y2="14"/></svg>
+              Scene Mode
+            </label>
+            <div class="toggle" data-toggle="sceneMode" id="sceneModeToggle">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+          <div class="ai-scene-options hidden" id="aiSceneOptions">
+            <textarea class="ai-textarea" id="aiScenePrompt" placeholder="Describe a scene... e.g., 'a cozy house with smoke rising from the chimney at night'" rows="3"></textarea>
+            <div class="ai-scene-detected" id="aiSceneDetected"></div>
+            <button class="btn btn-sm btn-primary" id="aiGenerateSceneBtn" style="margin-top:6px; width:100%;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="14" x2="22" y2="14"/></svg>
+              Generate Scene
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pixel Editor Panel -->
+      <div class="panel-content hidden" id="pixelEditPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Pixel Editor</div>
+            <div class="panel-subtitle">FRAME <span id="pixelFrameNum">1</span></div>
+          </div>
+        </div>
+        <div class="pixel-tools">
+          <div class="section-label">TOOLS</div>
+          <div class="pixel-tool-grid">
+            <button class="pixel-tool-btn active" data-pixel-tool="pencil" title="Pencil (P)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="eraser" title="Eraser (E)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L14.8 1.4c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L11 20"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="fill" title="Fill Bucket (Shift+F)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l1-1h3l9-9M12.5 5.5l4 4M3 21l9-9"/><path d="M19 15c1 1.5 2 3 2 4a2 2 0 0 1-4 0c0-1 1-2.5 2-4z" fill="currentColor"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="eyedropper" title="Color Picker (I)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l1-1h3l9-9"/><path d="M20.71 5.63l-2.34-2.34a1 1 0 0 0-1.42 0l-3.12 3.12 3.76 3.76 3.12-3.12a1 1 0 0 0 0-1.42z"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="line" title="Line Tool (L)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="rect" title="Rectangle (R)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="select" title="Selection (M)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4M16 4h4M4 4v4M20 4v4M4 16v4M20 16v4M4 20h4M16 20h4" stroke-dasharray="2 2"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="dither" title="Dither (D)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="4" height="4"/><rect x="11" y="3" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/><rect x="3" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="7" y="15" width="4" height="4"/><rect x="17" y="7" width="4" height="4"/><rect x="17" y="15" width="4" height="4"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="circle" title="Circle/Ellipse (C)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="7"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="replace" title="Color Replace (Shift+R)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1" fill="currentColor" opacity="0.3"/><rect x="14" y="14" width="8" height="8" rx="1"/><path d="M10 6h6v6" stroke-dasharray="2 2"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="shade" title="Lighten/Darken (S)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
+            <button class="pixel-tool-btn" data-pixel-tool="gradient" title="Gradient (G)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21" opacity="0.3"/><line x1="12" y1="3" x2="12" y2="21" opacity="0.5"/><line x1="16" y1="3" x2="16" y2="21" opacity="0.7"/></svg>
+            </button>
+          </div>
+          <div class="section-label" style="margin-top: 12px;">OPTIONS</div>
+          <div class="pixel-options-row">
+            <button class="pixel-option-btn" id="pixelPerfectBtn" title="Pixel-Perfect Drawing">Pixel-Perfect</button>
+            <button class="pixel-option-btn" id="symmetryHBtn" title="Horizontal Symmetry">⬌</button>
+            <button class="pixel-option-btn" id="symmetryVBtn" title="Vertical Symmetry">⬍</button>
+          </div>
+          <div class="dither-options hidden" id="ditherOptions">
+            <div class="section-label" style="margin-top: 8px;">DITHER PATTERN</div>
+            <div class="dither-pattern-row">
+              <button class="dither-pattern-btn active" data-dither="checker">Checker</button>
+              <button class="dither-pattern-btn" data-dither="ordered">Ordered 4×4</button>
+            </div>
+          </div>
+          <div class="section-label" style="margin-top: 12px;">BRUSH SIZE</div>
+          <div class="brush-size-row">
+            <button class="brush-size-btn active" data-size="1">1px</button>
+            <button class="brush-size-btn" data-size="2">2px</button>
+            <button class="brush-size-btn" data-size="3">3px</button>
+            <button class="brush-size-btn" data-size="5">5px</button>
+          </div>
+          <div class="section-label" style="margin-top: 12px;">COLORS</div>
+          <div class="pixel-color-row">
+            <input type="color" value="#ffffff" class="color-input pixel-color-main" id="pixelColor">
+            <div class="pixel-palette" id="pixelPalette">
+              <button class="palette-swatch" style="background:#000000" data-color="#000000"></button>
+              <button class="palette-swatch" style="background:#ffffff" data-color="#ffffff"></button>
+              <button class="palette-swatch" style="background:#ff0000" data-color="#ff0000"></button>
+              <button class="palette-swatch" style="background:#00ff00" data-color="#00ff00"></button>
+              <button class="palette-swatch" style="background:#0000ff" data-color="#0000ff"></button>
+              <button class="palette-swatch" style="background:#ffff00" data-color="#ffff00"></button>
+              <button class="palette-swatch" style="background:#ff6600" data-color="#ff6600"></button>
+              <button class="palette-swatch" style="background:#9933ff" data-color="#9933ff"></button>
+              <button class="palette-swatch" style="background:#00ccff" data-color="#00ccff"></button>
+              <button class="palette-swatch" style="background:#ff69b4" data-color="#ff69b4"></button>
+              <button class="palette-swatch" style="background:#8b4513" data-color="#8b4513"></button>
+              <button class="palette-swatch" style="background:#808080" data-color="#808080"></button>
+            </div>
+          </div>
+          <div class="section-label" style="margin-top: 12px;">EXTRACTED PALETTE</div>
+          <div class="extracted-palette" id="extractedPalette">
+            <p class="library-empty">Load a sprite sheet to extract colors.</p>
+          </div>
+          <div class="palette-management" style="margin-top: 8px;">
+            <div class="palette-mgmt-row">
+              <button class="btn btn-outline btn-sm" id="paletteSave" title="Save palette (.hex)">Save</button>
+              <button class="btn btn-outline btn-sm" id="paletteLoad" title="Load palette (.hex/.gpl)">Load</button>
+              <button class="btn btn-outline btn-sm" id="paletteSort" title="Sort by hue">Sort</button>
+              <button class="btn btn-outline btn-sm" id="paletteRamp" title="Color ramp between 2 colors">Ramp</button>
+            </div>
+            <input type="file" id="paletteFileInput" accept=".hex,.gpl" class="hidden" style="display:none;">
+          </div>
+          <div class="section-label" style="margin-top: 12px;">PALETTE PRESETS</div>
+          <select class="fx-select" id="palettePresetSelect">
+            <option value="">-- Select Preset --</option>
+            <option value="pico8">PICO-8 (16)</option>
+            <option value="gameboy">GameBoy (4)</option>
+            <option value="nes">NES (54)</option>
+            <option value="sweetie16">Sweetie 16</option>
+            <option value="endesga32">Endesga 32</option>
+            <option value="resurrect64">Resurrect 64</option>
+            <option value="aap64">AAP-64</option>
+            <option value="1bit">1-Bit (B&W)</option>
+          </select>
+          <!-- Replace Tool Options -->
+          <div class="replace-options hidden" id="replaceOptions">
+            <div class="section-label" style="margin-top: 8px;">REPLACE WITH</div>
+            <div class="pixel-color-row">
+              <input type="color" value="#ff0000" class="color-input pixel-color-main" id="replaceColor">
+              <label style="font-size:11px;color:var(--text-muted);margin-left:8px;"><input type="checkbox" id="replaceAllFrames"> All Frames</label>
+            </div>
+          </div>
+          <!-- Gradient Options -->
+          <div class="gradient-options hidden" id="gradientOptions">
+            <div class="section-label" style="margin-top: 8px;">GRADIENT END COLOR</div>
+            <div class="pixel-color-row">
+              <input type="color" value="#000000" class="color-input pixel-color-main" id="gradientEndColor">
+            </div>
+          </div>
+          <div class="pixel-actions" style="margin-top: 12px;">
+            <button class="btn btn-outline btn-full" id="pixelUndo">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Undo
+            </button>
+            <button class="btn btn-outline btn-full" id="pixelRedo">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>
+              Redo
+            </button>
+            <button class="btn btn-primary btn-full" id="pixelApply">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Apply to Frame
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Panel -->
+      <div class="panel-content hidden" id="galleryPanel">
+        <div class="gallery-section">
+          <h2 class="gallery-heading">Featured Pro Animations</h2>
+          <p class="gallery-desc">High-quality examples created with our Pro Animation model.</p>
+          <div class="featured-grid">
+            <div class="featured-card" data-cols="4" data-rows="4" data-frames="16">
+              <span class="pro-badge">PRO</span>
+              <img src="./assets/hero-run-cycle.png" alt="Hero Run Cycle" loading="lazy">
+              <span class="featured-label">Hero Run Cycle</span>
+            </div>
+            <div class="featured-card" data-cols="4" data-rows="4" data-frames="16">
+              <span class="pro-badge">PRO</span>
+              <img src="./assets/boss-idle.png" alt="Boss Idle State" loading="lazy">
+              <span class="featured-label">Boss Idle State</span>
+            </div>
+            <div class="featured-card" data-cols="4" data-rows="4" data-frames="16">
+              <span class="pro-badge">PRO</span>
+              <img src="./assets/isometric-house.png" alt="Isometric House" loading="lazy">
+              <span class="featured-label">Isometric House</span>
+            </div>
+            <div class="featured-card" data-cols="4" data-rows="4" data-frames="16">
+              <span class="pro-badge">PRO</span>
+              <img src="./assets/side-scroll.png" alt="Side Scroll Elements" loading="lazy">
+              <span class="featured-label">Side Scroll Elements</span>
+            </div>
+          </div>
+
+          <h2 class="gallery-heading" style="margin-top: 2rem;">Community</h2>
+          <p class="gallery-desc">Explore sprites created by the community.</p>
+          <div class="community-grid">
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/community-dragon.png" alt="Fire Dragon" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Fire breathing dragon sprite sheet...</span>
+                <span class="community-date">3/12/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/community-wizard.png" alt="Wizard" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Wizard casting spell animation...</span>
+                <span class="community-date">3/11/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/community-slime.png" alt="Green Slime" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Green slime bouncing animation...</span>
+                <span class="community-date">3/11/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/community-chest.png" alt="Treasure Chest" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Treasure chest opening sequence...</span>
+                <span class="community-date">3/10/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/hero-run-cycle.png" alt="Knight Run" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Medieval knight run cycle...</span>
+                <span class="community-date">3/10/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/side-scroll.png" alt="Warrior Side" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Side-scrolling warrior character...</span>
+                <span class="community-date">3/9/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/boss-idle.png" alt="Dark Beast" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Dark beast boss idle animation...</span>
+                <span class="community-date">3/9/2026</span>
+              </div>
+            </div>
+            <div class="community-card" data-cols="4" data-rows="4" data-frames="16">
+              <img src="./assets/isometric-house.png" alt="Fantasy House" loading="lazy">
+              <div class="community-info">
+                <span class="community-title">Fantasy cottage isometric view...</span>
+                <span class="community-date">3/8/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Library Panel -->
+      <div class="panel-content hidden" id="libraryPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v11z"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">My Library</div>
+          </div>
+        </div>
+        <div class="library-section">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div class="section-label" style="margin-bottom:0;">SAVED SPRITES</div>
+            <button id="saveToLibraryBtn" class="btn-ghost btn-sm" style="font-size:11px;padding:3px 8px;" title="Save current sprite sheet to library">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:3px;vertical-align:middle;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Current
+            </button>
+          </div>
+          <div id="libraryItems"></div>
+          <div id="libraryEmpty" class="library-empty" style="display:none;">No sprites saved yet. Load a sprite sheet and click "Save Current" to add it here.</div>
+        </div>
+      </div>
+
+      <!-- Help & Shortcuts Panel -->
+
+      <!-- RIG EDITOR PANEL -->
+      <div class="panel-content hidden" id="rigPanel">
+        <div class="panel-header" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border-color)">
+          <div style="display:flex;align-items:center;gap:8px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><line x1="6" y1="12" x2="6" y2="5"/><circle cx="6" cy="4" r="1.5"/></svg>
+            <div>
+              <div class="panel-title" style="font-size:13px;font-weight:700;color:#e2e8f0">Skeletal Rig + IK</div>
+              <div style="font-size:9px;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">Bone-based animation</div>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:4px;font-size:10px;color:#94a3b8;cursor:pointer">
+            <input type="checkbox" id="rigShowBones" checked style="accent-color:#7c3aed"> Show
+          </label>
+        </div>
+
+        <!-- MODE SELECTOR -->
+        <div style="display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--border-color)">
+          <button class="rig-mode-btn active" data-rigmode="edit" style="flex:1;padding:5px 4px;border-radius:4px;border:1px solid #7c3aed;background:rgba(124,58,237,0.3);color:#a78bfa;font-size:10px;font-weight:600;cursor:pointer">✏ Edit</button>
+          <button class="rig-mode-btn" data-rigmode="fk" style="flex:1;padding:5px 4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#64748b;font-size:10px;font-weight:600;cursor:pointer">↻ FK</button>
+          <button class="rig-mode-btn" data-rigmode="ik" style="flex:1;padding:5px 4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#64748b;font-size:10px;font-weight:600;cursor:pointer">⊕ IK</button>
+        </div>
+
+        <!-- PRESET RIGS -->
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border-color)">
+          <div style="font-size:10px;color:#64748b;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.05em">Preset Rigs</div>
+          <div style="display:flex;gap:4px">
+            <select id="rigPresetSelect" style="flex:1;background:#1e293b;border:1px solid #374151;color:#e2e8f0;border-radius:4px;font-size:11px;padding:4px">
+              <option value="">— choose —</option>
+              <option value="humanoid">Humanoid</option>
+              <option value="quadruped">Quadruped (4-leg)</option>
+              <option value="dragon">Dragon</option>
+              <option value="bird">Bird / Wing</option>
+              <option value="spider">Spider (8-leg)</option>
+              <option value="snake">Snake / Spine</option>
+              <option value="fish">Fish / Tail</option>
+              <option value="vehicle">Vehicle / Mech</option>
+            </select>
+            <button id="rigPresetApplyBtn" style="padding:4px 8px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#94a3b8;font-size:10px;cursor:pointer">Apply</button>
+          </div>
+        </div>
+
+        <!-- BONES LIST -->
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border-color)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+            <div style="font-size:10px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Bones</div>
+            <div style="display:flex;gap:3px">
+              <button id="rigAddRootBtn" title="Add root bone" style="padding:2px 6px;border-radius:3px;border:1px solid #374151;background:#1e293b;color:#94a3b8;font-size:10px;cursor:pointer">+ Root</button>
+              <button id="rigAddChildBtn" title="Add child to selected" style="padding:2px 6px;border-radius:3px;border:1px solid #374151;background:#1e293b;color:#94a3b8;font-size:10px;cursor:pointer">+ Child</button>
+              <button id="rigDeleteBoneBtn" title="Delete selected bone" style="padding:2px 6px;border-radius:3px;border:1px solid #374151;background:#1e293b;color:#ef4444;font-size:10px;cursor:pointer">✕</button>
+            </div>
+          </div>
+          <div id="rigBoneList" style="max-height:120px;overflow-y:auto;font-size:11px"></div>
+        </div>
+
+        <!-- IK CHAINS -->
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border-color)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+            <div style="font-size:10px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">IK Chains</div>
+            <button id="rigAddChainBtn" style="padding:2px 6px;border-radius:3px;border:1px solid #374151;background:#1e293b;color:#94a3b8;font-size:10px;cursor:pointer">+ Chain</button>
+          </div>
+          <div id="rigChainList" style="max-height:100px;overflow-y:auto;font-size:11px"></div>
+        </div>
+
+        <!-- SELECTED BONE PROPERTIES -->
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border-color)" id="rigBonePropBox">
+          <div style="font-size:10px;color:#64748b;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Bone Properties</div>
+          <div style="display:flex;flex-direction:column;gap:5px" id="rigBoneProps">
+            <div style="color:#475569;font-size:11px">Select a bone to edit</div>
+          </div>
+        </div>
+
+        <!-- POSE TOOLS -->
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border-color)">
+          <div style="font-size:10px;color:#64748b;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Pose Tools</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <button id="rigCapturePoseBtn" style="flex:1;min-width:80px;padding:5px 4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#22c55e;font-size:10px;cursor:pointer">● Capture Pose</button>
+            <button id="rigClearPoseBtn" style="flex:1;min-width:80px;padding:5px 4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#f59e0b;font-size:10px;cursor:pointer">○ Clear Frame</button>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">
+            <button id="rigResetPoseBtn" style="flex:1;padding:5px 4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#94a3b8;font-size:10px;cursor:pointer">↺ Rest Pose</button>
+            <button id="rigClearAllBtn" style="flex:1;padding:5px 4px;border-radius:4px;border:1px solid #ef4444;background:rgba(239,68,68,0.1);color:#ef4444;font-size:10px;cursor:pointer">✕ Clear Rig</button>
+          </div>
+        </div>
+
+        <!-- HOW TO USE -->
+        <div style="padding:8px 10px;background:#0f172a;border-radius:0 0 8px 8px">
+          <div style="font-size:9px;color:#475569;line-height:1.5">
+            <b style="color:#64748b">Edit mode:</b> Click canvas = add root. Click bone tip = add child. Click bone = select.<br>
+            <b style="color:#64748b">FK mode:</b> Drag bone to rotate it.<br>
+            <b style="color:#64748b">IK mode:</b> Drag chain targets (◆) to solve IK.<br>
+            <b style="color:#64748b">Pose:</b> Capture saves current rotations to this frame.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-content hidden" id="helpPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Help & Shortcuts</div>
+          </div>
+        </div>
+        <div class="help-section">
+          <div class="section-label">KEYBOARD SHORTCUTS</div>
+          <div class="shortcut-list">
+            <div class="shortcut-row"><kbd>Space</kbd><span>Play / Pause animation</span></div>
+            <div class="shortcut-row"><kbd>&larr;</kbd><span>Previous frame</span></div>
+            <div class="shortcut-row"><kbd>&rarr;</kbd><span>Next frame</span></div>
+            <div class="shortcut-row"><kbd>Home</kbd><span>First frame</span></div>
+            <div class="shortcut-row"><kbd>End</kbd><span>Last frame</span></div>
+            <div class="shortcut-row"><kbd>+</kbd><span>Zoom in</span></div>
+            <div class="shortcut-row"><kbd>-</kbd><span>Zoom out</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+O</kbd><span>Open sprite sheet</span></div>
+            <div class="shortcut-row"><kbd>Shift+G</kbd><span>Toggle grid</span></div>
+          </div>
+          <div class="section-label" style="margin-top:16px;">PIXEL EDITOR</div>
+          <div class="shortcut-list">
+            <div class="shortcut-row"><kbd>P</kbd><span>Pencil tool</span></div>
+            <div class="shortcut-row"><kbd>E</kbd><span>Eraser tool</span></div>
+            <div class="shortcut-row"><kbd>Shift+F</kbd><span>Fill bucket</span></div>
+            <div class="shortcut-row"><kbd>I</kbd><span>Color picker (eyedropper)</span></div>
+            <div class="shortcut-row"><kbd>L</kbd><span>Line tool</span></div>
+            <div class="shortcut-row"><kbd>R</kbd><span>Rectangle tool</span></div>
+            <div class="shortcut-row"><kbd>M</kbd><span>Selection tool</span></div>
+            <div class="shortcut-row"><kbd>D</kbd><span>Dither tool</span></div>
+            <div class="shortcut-row"><kbd>C</kbd><span>Circle/Ellipse tool</span></div>
+            <div class="shortcut-row"><kbd>S</kbd><span>Shade (Lighten/Darken) tool</span></div>
+            <div class="shortcut-row"><kbd>G</kbd><span>Gradient tool</span></div>
+            <div class="shortcut-row"><kbd>Shift+R</kbd><span>Color Replace tool</span></div>
+            <div class="shortcut-row"><kbd>T</kbd><span>Tiled preview toggle</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+C</kbd><span>Copy selection</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+X</kbd><span>Cut selection</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+V</kbd><span>Paste selection</span></div>
+            <div class="shortcut-row"><kbd>Delete</kbd><span>Delete selection</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+Z</kbd><span>Undo</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+Y</kbd><span>Redo</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+Shift+Z</kbd><span>Redo</span></div>
+          </div>
+          <div class="section-label" style="margin-top:16px;">MOUSE</div>
+          <div class="shortcut-list">
+            <div class="shortcut-row"><span class="shortcut-icon">Click + Drag</span><span>Pan canvas</span></div>
+            <div class="shortcut-row"><span class="shortcut-icon">Scroll</span><span>Zoom in / out</span></div>
+            <div class="shortcut-row"><span class="shortcut-icon">Click frame</span><span>Select frame</span></div>
+          </div>
+          <div class="section-label" style="margin-top:16px;">EXPORT FORMATS</div>
+          <div class="help-text">
+            <p><strong>GIF</strong> &mdash; Animated GIF, great for sharing</p>
+            <p><strong>ZIP</strong> &mdash; Individual PNG frames in a ZIP archive</p>
+            <p><strong>PNG</strong> &mdash; Full sprite sheet as a single image</p>
+            <p><strong>Frame</strong> &mdash; Export just the current frame</p>
+            <p><strong>JSON Atlas</strong> &mdash; Atlas data + texture for Unity, Godot, or generic engines</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Panel -->
+      <div class="panel-content hidden" id="blogPanel">
+        <div class="blog-section">
+          <h2 class="gallery-heading">Sprite Studio Blog</h2>
+          <p class="gallery-desc">Tutorials, updates, and insights on sprite generation and game development.</p>
+          <div class="blog-card">
+            <div class="blog-card-img">
+              <img src="./assets/hero-run-cycle.png" alt="Blog post thumbnail" loading="lazy">
+            </div>
+            <div class="blog-card-content">
+              <h3 class="blog-title">Getting Started with Sprite Studio</h3>
+              <span class="blog-date">2026-03-12</span>
+              <p class="blog-excerpt">Upload a sprite sheet or generate one with AI. Use the grid layout controls to set columns and rows, then preview your animation in real-time.</p>
+            </div>
+          </div>
+          <div class="blog-card">
+            <div class="blog-card-img">
+              <img src="./assets/boss-idle.png" alt="Blog post thumbnail" loading="lazy">
+            </div>
+            <div class="blog-card-content">
+              <h3 class="blog-title">Pixel Editing Tips for Game Sprites</h3>
+              <span class="blog-date">2026-03-10</span>
+              <p class="blog-excerpt">Use the built-in pixel editor to refine individual frames. The fill bucket, line, and rectangle tools speed up your workflow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Particle FX Engine Panel -->
+      <div class="panel-content hidden" id="effectsPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="6" r="1.5"/><circle cx="12" cy="14" r="2.5"/><circle cx="6" cy="18" r="1"/><circle cx="18" cy="16" r="1.5"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Particle FX</div>
+            <div class="panel-subtitle">REAL-TIME EFFECTS</div>
+          </div>
+        </div>
+        <div class="fx-panel-body">
+          <div class="section-label">PRESET</div>
+          <select id="fxPreset" class="fx-select">
+            <option value="smoke">Smoke</option>
+            <option value="fire">Fire</option>
+            <option value="sparkles">Sparkles</option>
+            <option value="rain">Rain</option>
+            <option value="snow">Snow</option>
+            <option value="dust">Dust</option>
+            <option value="bubbles">Bubbles</option>
+            <option value="magic">Magic</option>
+          </select>
+          <div class="section-label" style="margin-top:10px;">PARAMETERS</div>
+          <div class="fx-param-grid">
+            <label>Emitter X <span id="fxEmitterXVal">50</span>%</label>
+            <input type="range" id="fxEmitterX" min="0" max="100" value="50" class="fx-slider">
+            <label>Emitter Y <span id="fxEmitterYVal">50</span>%</label>
+            <input type="range" id="fxEmitterY" min="0" max="100" value="50" class="fx-slider">
+            <label>Rate <span id="fxRateVal">10</span></label>
+            <input type="range" id="fxRate" min="1" max="50" value="10" class="fx-slider">
+            <label>Speed <span id="fxSpeedVal">1.0</span></label>
+            <input type="range" id="fxSpeed" min="1" max="50" value="10" class="fx-slider">
+            <label>Gravity <span id="fxGravityVal">0.0</span></label>
+            <input type="range" id="fxGravity" min="-20" max="20" value="0" class="fx-slider">
+            <label>Wind <span id="fxWindVal">0.0</span></label>
+            <input type="range" id="fxWind" min="-20" max="20" value="0" class="fx-slider">
+            <label>Lifetime <span id="fxLifetimeVal">60</span></label>
+            <input type="range" id="fxLifetime" min="10" max="120" value="60" class="fx-slider">
+            <label>Size <span id="fxSizeVal">2</span>px</label>
+            <input type="range" id="fxSize" min="1" max="6" value="2" class="fx-slider">
+            <label>Spread <span id="fxSpreadVal">90</span>&deg;</label>
+            <input type="range" id="fxSpread" min="0" max="360" value="90" class="fx-slider">
+          </div>
+          <div class="section-label" style="margin-top:10px;">COLORS</div>
+          <div class="fx-color-row" id="fxColorRow">
+            <input type="color" value="#888888" class="color-input fx-color-swatch" data-fx-color="0">
+            <input type="color" value="#666666" class="color-input fx-color-swatch" data-fx-color="1">
+            <input type="color" value="#444444" class="color-input fx-color-swatch" data-fx-color="2">
+          </div>
+          <div class="section-label" style="margin-top:10px;">PREVIEW</div>
+          <div class="fx-preview-wrap">
+            <canvas id="fxPreviewCanvas" width="160" height="128"></canvas>
+          </div>
+          <div class="fx-actions">
+            <button class="btn btn-outline btn-sm" id="fxApplyFrame">Apply to Frame</button>
+            <button class="btn btn-primary btn-sm" id="fxExportSheet">Export as Sheet</button>
+          </div>
+          <div class="fx-export-options">
+            <label>Frames: <input type="number" id="fxExportFrames" value="16" min="4" max="64" class="fx-num-input"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene Composer Panel -->
+      <div class="panel-content hidden" id="scenePanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="14" x2="22" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Scene Composer</div>
+            <div class="panel-subtitle">LAYER-BASED BUILDER</div>
+          </div>
+        </div>
+        <div class="scene-panel-body">
+          <div class="section-label">SCENE SIZE</div>
+          <div class="scene-size-row">
+            <label>W <input type="number" id="sceneWidth" value="128" min="16" max="512" class="fx-num-input"></label>
+            <label>H <input type="number" id="sceneHeight" value="128" min="16" max="512" class="fx-num-input"></label>
+            <label>Frames <input type="number" id="sceneFrames" value="16" min="1" max="64" class="fx-num-input"></label>
+          </div>
+          <div class="section-label" style="margin-top:10px;">LAYERS</div>
+          <div class="scene-layer-actions">
+            <button class="btn btn-outline btn-sm" id="sceneAddBg">+ Background</button>
+            <button class="btn btn-outline btn-sm" id="sceneAddSprite">+ Sprite</button>
+            <button class="btn btn-outline btn-sm" id="sceneAddFx">+ Particle</button>
+          </div>
+          <div class="scene-layer-list" id="sceneLayerList">
+            <div class="scene-empty-msg">No layers yet. Add a layer above.</div>
+          </div>
+          <div class="section-label" style="margin-top:10px;">LAYER SETTINGS</div>
+          <div class="scene-layer-settings" id="sceneLayerSettings">
+            <p class="fx-hint">Select a layer to edit.</p>
+          </div>
+          <div class="section-label" style="margin-top:10px;">PREVIEW</div>
+          <div class="fx-preview-wrap">
+            <canvas id="scenePreviewCanvas" width="160" height="128"></canvas>
+          </div>
+          <div class="scene-preview-controls">
+            <button class="btn btn-outline btn-sm" id="scenePlayPause">&#9654; Play</button>
+            <span class="scene-frame-label">Frame: <span id="sceneCurrentFrame">1</span></span>
+          </div>
+          <div class="fx-actions" style="margin-top:8px;">
+            <button class="btn btn-primary btn-sm" id="sceneExportSheet">Export Scene as Sheet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Procedural Animation Presets Panel -->
+      <div class="panel-content hidden" id="procAnimPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Animation Presets</div>
+            <div class="panel-subtitle">PROCEDURAL FX</div>
+          </div>
+        </div>
+        <div class="proc-panel-body">
+          <div class="section-label">PRESET</div>
+          <div class="proc-preset-grid" id="procPresetGrid">
+            <button class="proc-preset-btn active" data-proc="idle">Idle / Breathe</button>
+            <button class="proc-preset-btn" data-proc="float">Float / Hover</button>
+            <button class="proc-preset-btn" data-proc="shake">Shake</button>
+            <button class="proc-preset-btn" data-proc="pulse">Pulse / Glow</button>
+            <button class="proc-preset-btn" data-proc="wave">Wave</button>
+            <button class="proc-preset-btn" data-proc="flicker">Flicker</button>
+            <button class="proc-preset-btn" data-proc="squash">Squash & Stretch</button>
+            <button class="proc-preset-btn" data-proc="rotate">Rotate</button>
+          </div>
+          <div class="section-label" style="margin-top:10px;">PARAMETERS</div>
+          <div class="fx-param-grid">
+            <label>Intensity <span id="procIntensityVal">1.0</span></label>
+            <input type="range" id="procIntensity" min="1" max="30" value="10" class="fx-slider">
+            <label>Speed <span id="procSpeedVal">1.0</span></label>
+            <input type="range" id="procSpeed" min="5" max="30" value="10" class="fx-slider">
+            <label>Output Frames <span id="procFramesVal">8</span></label>
+            <input type="range" id="procFrames" min="4" max="32" value="8" class="fx-slider">
+          </div>
+          <div class="section-label" style="margin-top:10px;">PREVIEW</div>
+          <div class="fx-preview-wrap">
+            <canvas id="procPreviewCanvas" width="128" height="128"></canvas>
+          </div>
+          <div class="fx-actions">
+            <button class="btn btn-outline btn-sm" id="procPreviewBtn">Preview</button>
+            <button class="btn btn-primary btn-sm" id="procApplyBtn">Apply to Sheet</button>
+          </div>
+          <p class="fx-hint" id="procHint">Load a sprite sheet first, then select a preset to animate it.</p>
+        </div>
+      </div>
+
+
+      <!-- HITBOX EDITOR PANEL -->
+      <div class="panel-content hidden" id="hitboxPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" stroke="#3b82f6"/><rect x="3" y="13" width="8" height="8" stroke="#22c55e"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Hitbox Editor</div>
+            <div class="panel-subtitle">PER-FRAME COLLISION</div>
+          </div>
+        </div>
+        <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+          <div class="section-label">BOX TYPE</div>
+          <div style="display:flex;gap:6px">
+            <button class="hitbox-type-btn active" data-hbtype="attack" style="flex:1;padding:6px;border-radius:6px;border:2px solid #ef4444;background:rgba(239,68,68,0.15);color:#ef4444;font-size:11px;cursor:pointer">⚔ Attack</button>
+            <button class="hitbox-type-btn" data-hbtype="hurt" style="flex:1;padding:6px;border-radius:6px;border:2px solid #374151;background:rgba(59,130,246,0.08);color:#60a5fa;font-size:11px;cursor:pointer">🛡 Hurt</button>
+            <button class="hitbox-type-btn" data-hbtype="push" style="flex:1;padding:6px;border-radius:6px;border:2px solid #374151;background:rgba(34,197,94,0.08);color:#4ade80;font-size:11px;cursor:pointer">⬜ Push</button>
+          </div>
+          <div class="section-label">CONTROLS</div>
+          <label style="display:flex;align-items:center;gap:8px;color:#94a3b8;font-size:12px;cursor:pointer">
+            <input type="checkbox" id="hitboxVisible" checked style="accent-color:#7c3aed">
+            Show Hitboxes on Canvas
+          </label>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn btn-sm btn-outline" id="hitboxCopyNextBtn">Copy Boxes → Next Frame</button>
+            <button class="btn btn-sm btn-outline" id="hitboxClearBtn">Clear This Frame</button>
+            <button class="btn btn-sm btn-outline" style="color:#ef4444;border-color:#ef4444" id="hitboxClearAllBtn">Clear ALL Frames</button>
+          </div>
+          <div class="section-label">FRAME BOXES</div>
+          <div id="hitboxList" style="min-height:40px;font-size:11px;color:#64748b">Draw on canvas to add boxes</div>
+          <div style="background:#1e293b;border-radius:6px;padding:8px;font-size:10px;color:#64748b;line-height:1.6">
+            <strong style="color:#94a3b8">How to use:</strong><br>
+            • Select box type above<br>
+            • Drag on canvas to draw<br>
+            • Right-click box to delete<br>
+            • Attack=red, Hurt=blue, Push=green<br>
+            • Exported in JSON Atlas
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE MACHINE PANEL -->
+      <div class="panel-content hidden" id="stateMachinePanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><path d="M8 5h8M6.5 7.5l4 9M17.5 7.5l-4 9"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">State Machine</div>
+            <div class="panel-subtitle">ANIMATION GRAPH</div>
+          </div>
+        </div>
+        <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-outline" id="smAutoGenBtn" style="flex:1">Auto-Generate</button>
+            <button class="btn btn-sm btn-outline" id="smExportBtn" style="flex:1">Export JSON</button>
+          </div>
+          <div class="section-label">STATES</div>
+          <div id="smStateList" style="display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto"></div>
+          <button class="btn btn-sm btn-outline" id="smAddStateBtn">+ Add State</button>
+          <div class="section-label">TRANSITIONS</div>
+          <div id="smTransList" style="font-size:11px;color:#64748b;max-height:120px;overflow-y:auto"></div>
+          <div style="background:#1e293b;border-radius:6px;padding:8px;font-size:10px;color:#64748b;line-height:1.6">
+            <strong style="color:#94a3b8">State Machine</strong><br>
+            Links animation tags to game states.<br>
+            Auto-Generate creates Idle, Walk, Run,<br>
+            Jump, Attack, Hurt, Death states from<br>
+            your existing animation tags.
+          </div>
+        </div>
+      </div>
+
+      <!-- ANIMATION TEMPLATES PANEL -->
+      <div class="panel-content hidden" id="templatesPanel">
+        <div class="panel-header">
+          <div class="panel-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Animation Templates</div>
+            <div class="panel-subtitle">ONE-CLICK SETUP</div>
+          </div>
+        </div>
+        <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+          <div class="section-label">CATEGORY</div>
+          <select id="templateCategory" class="settings-select" style="background:#1e293b;color:#e2e8f0;border:1px solid #374151;border-radius:6px;padding:6px">
+            <option value="humanoid">Humanoid (Hero/NPC)</option>
+            <option value="fighter">Fighter / Brawler</option>
+            <option value="mage">Mage / Caster</option>
+            <option value="archer">Archer / Ranger</option>
+            <option value="creature">Creature / Monster</option>
+            <option value="undead">Undead (Zombie/Skeleton)</option>
+            <option value="bat">Bat / Flying Enemy</option>
+            <option value="spider">Spider / Arthropod</option>
+            <option value="dragon_ground">Dragon (Ground)</option>
+            <option value="dragon_flying">Dragon (Flying)</option>
+            <option value="animal_horse">Animal - Horse</option>
+            <option value="animal_dog">Animal - Dog/Wolf</option>
+            <option value="animal_bird">Animal - Bird</option>
+            <option value="animal_fish">Animal - Fish/Sea</option>
+            <option value="vehicle_ground">Vehicle - Ground</option>
+            <option value="vehicle_space">Vehicle - Spaceship</option>
+            <option value="vehicle_tank">Vehicle - Tank</option>
+            <option value="fx_explosion">FX - Explosion</option>
+            <option value="fx_fire">FX - Fire</option>
+            <option value="fx_magic">FX - Magic Spell</option>
+            <option value="fx_water">FX - Water Splash</option>
+            <option value="fx_smoke">FX - Smoke</option>
+            <option value="fx_lightning">FX - Lightning</option>
+            <option value="scenery_water">Scenery - Water</option>
+            <option value="scenery_torch">Scenery - Torch/Flame</option>
+            <option value="scenery_chest">Scenery - Chest Open</option>
+            <option value="scenery_windmill">Scenery - Windmill</option>
+            <option value="boss_large">Boss - Large Enemy</option>
+            <option value="gunner">Gunner / Shooter</option>
+            <option value="assassin">Assassin / Rogue</option>
+          </select>
+          <div id="templatePreview" style="background:#1e293b;border-radius:6px;padding:8px;font-size:11px;color:#94a3b8;min-height:80px;line-height:1.7"></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-outline" id="templatePreviewTagsBtn" style="flex:1">Preview Tags</button>
+            <button class="btn btn-primary btn-sm" id="templateApplyBtn" style="flex:1">Apply Template</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;color:#94a3b8;font-size:12px;cursor:pointer">
+            <input type="checkbox" id="templateClearExisting" checked style="accent-color:#7c3aed">
+            Clear existing tags first
+          </label>
+          <div style="background:#1e293b;border-radius:6px;padding:8px;font-size:10px;color:#64748b;line-height:1.6">
+            <strong style="color:#94a3b8">Templates set up:</strong><br>
+            • Animation tags (named ranges)<br>
+            • Scene ranges per action<br>
+            • State machine nodes<br>
+            Works best with 16-frame sheets
+          </div>
+        </div>
+      </div>
+
+      <!-- TILEMAP BUILDER (full view, shown like testEnv) -->
+
+    </aside>
+
+    <!-- CENTER CANVAS AREA -->
+    <main class="canvas-area" id="canvasArea">
+      <!-- Canvas Toolbar -->
+      <div class="canvas-toolbar">
+        <div class="toolbar-group">
+          <button class="toolbar-btn" id="zoomOut">-</button>
+          <span class="toolbar-zoom" id="zoomLevel">50%</span>
+          <button class="toolbar-btn" id="zoomIn">+</button>
+          <button class="toolbar-btn" id="zoomFit" title="Zoom to Fit (Shift+F)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </button>
+        </div>
+        <div class="toolbar-divider-v"></div>
+        <div class="toolbar-group">
+          <button class="toolbar-btn tool-active" id="toolPan" title="Pan Tool">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l4 0 0-4"/><path d="M3 3l6 6"/><path d="M5 15l4 0 0 4"/><path d="M3 21l6-6"/><path d="M19 9l-4 0 0-4"/><path d="M21 3l-6 6"/><path d="M19 15l-4 0 0 4"/><path d="M21 21l-6-6"/></svg>
+          </button>
+          <button class="toolbar-btn" id="toolPencil" title="Pixel Editor">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          </button>
+        </div>
+        <div class="toolbar-divider-v"></div>
+        <button class="toolbar-btn-text" id="editFramesBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Edit Frames
+        </button>
+        <button class="toolbar-btn-text" id="fixAlignBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H7M21 6H3M21 14H3M21 18H7"/></svg>
+          Fix Alignment
+        </button>
+        <div class="toolbar-divider-v"></div>
+        <button class="toolbar-btn-text" id="tiledPreviewBtn" title="Tiled Preview (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Tiled
+        </button>
+        <div class="toolbar-divider-v"></div>
+        <button class="toolbar-btn-text" id="refOverlayBtn" title="Reference Image Overlay">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Ref
+        </button>
+        <button class="toolbar-btn-text" id="pivotBtn" title="Toggle Pivot Point">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="22"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></svg>
+          Pivot
+        </button>
+        <button class="toolbar-btn-text" id="resizeBtn" title="Resize Sprite">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          Resize
+        </button>
+        <div class="toolbar-divider-v"></div>
+        <button class="toolbar-btn-text" id="checkerboardBtn" title="Toggle Checkerboard Background (Shift+C)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="4" height="4" fill="currentColor"/><rect x="11" y="3" width="4" height="4" fill="currentColor"/><rect x="19" y="3" width="2" height="4" fill="currentColor"/><rect x="7" y="7" width="4" height="4" fill="currentColor"/><rect x="15" y="7" width="4" height="4" fill="currentColor"/><rect x="3" y="11" width="4" height="4" fill="currentColor"/><rect x="11" y="11" width="4" height="4" fill="currentColor"/><rect x="19" y="11" width="2" height="4" fill="currentColor"/><rect x="7" y="15" width="4" height="4" fill="currentColor"/><rect x="15" y="15" width="4" height="4" fill="currentColor"/><rect x="3" y="19" width="4" height="2" fill="currentColor"/><rect x="11" y="19" width="4" height="2" fill="currentColor"/></svg>
+          Checker
+        </button>
+        <div class="toolbar-divider-v"></div>
+        <button class="toolbar-btn-text" id="multiDirBtn" title="Multi-Direction Preview">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/><path d="M12 5l-7 7 7 7"/></svg>
+          4-Dir
+        </button>
+        <button class="toolbar-btn-text" id="paletteSwapBtn" title="Color Palette Swapper">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22V12"/></svg>
+          Palette
+        </button>
+        <button class="toolbar-btn-text" id="normalMapBtn" title="Normal Map Preview">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+          NMap
+        </button>
+      </div>
+
+      <!-- Canvas Content -->
+      <div class="canvas-content" id="canvasContent">
+        <!-- Empty state (no sheet loaded) -->
+        <div class="canvas-empty-state" id="canvasEmptyState">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <div class="empty-title">No Sprite Sheet Loaded</div>
+          <div class="empty-desc">Upload a sprite sheet image or generate one with AI to get started.</div>
+          <button class="btn btn-primary" id="emptyUploadBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Upload Sprite Sheet
+          </button>
+        </div>
+
+        <div class="sprite-sheet-display" id="spriteSheet" style="display:none">
+          <canvas id="sheetCanvas"></canvas>
+          <div class="grid-overlay" id="gridOverlay"></div>
+          <!-- Resizable frame highlight overlay -->
+          <div class="frame-resize-overlay" id="frameResizeOverlay" style="display:none">
+            <div class="resize-handle resize-handle-n" data-dir="n"></div>
+            <div class="resize-handle resize-handle-s" data-dir="s"></div>
+            <div class="resize-handle resize-handle-e" data-dir="e"></div>
+            <div class="resize-handle resize-handle-w" data-dir="w"></div>
+            <div class="resize-handle resize-handle-nw" data-dir="nw"></div>
+            <div class="resize-handle resize-handle-ne" data-dir="ne"></div>
+            <div class="resize-handle resize-handle-sw" data-dir="sw"></div>
+            <div class="resize-handle resize-handle-se" data-dir="se"></div>
+          </div>
+          <div class="onion-overlay" id="onionOverlay"></div>
+          <canvas id="tiledCanvas" class="tiled-canvas hidden"></canvas>
+        </div>
+
+        <!-- Pixel Editor Canvas (overlays the sheet when active) -->
+        <div class="pixel-editor-overlay hidden" id="pixelEditorOverlay">
+          <canvas id="pixelCanvas"></canvas>
+        </div>
+
+        <!-- Edit Frames Modal -->
+        <div class="edit-frames-modal hidden" id="editFramesModal">
+          <div class="edit-frames-header">
+            <h3>Edit Frames</h3>
+            <div class="edit-frames-actions">
+              <button class="btn btn-sm btn-outline" id="flipHBtn">Flip H</button>
+              <button class="btn btn-sm btn-outline" id="flipVBtn">Flip V</button>
+              <button class="btn btn-sm btn-outline" id="rotateBtn">Rotate 90&deg;</button>
+              <button class="btn btn-sm btn-outline" id="cloneFrameBtn">Clone</button>
+              <button class="btn btn-sm btn-outline" id="outlineBtn" title="Add outline to sprite">Outline</button>
+              <button class="btn btn-sm btn-outline" id="trimBtn" title="Trim empty space">Trim</button>
+              <button class="btn btn-sm btn-outline" id="deleteFrameBtn" style="color: #ef4444;">Delete</button>
+            </div>
+            <button class="btn btn-sm btn-primary" id="closeEditFrames">Done</button>
+          </div>
+          <div class="edit-frames-grid" id="editFramesGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Live Preview (moved to body level for fixed positioning) -->
+      </div>
+
+      <!-- Hidden file input -->
+      <input type="file" id="fileInput" accept="image/*" style="display:none">
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel" id="rightPanel">
+      <div class="right-tabs">
+        <button class="right-tab active" data-tab="settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          SETTINGS
+        </button>
+        <button class="right-tab" data-tab="export">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          EXPORT
+        </button>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="right-tab-content active" id="settingsTab">
+        <div class="settings-section">
+          <div class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            SOURCE
+          </div>
+          <div class="source-info">
+            <div class="source-label">Sheet Dimensions:</div>
+            <div class="source-value" id="sheetDimensions">-</div>
+          </div>
+          <button class="btn btn-outline btn-full">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Change Sprite Sheet
+          </button>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            GRID LAYOUT
+          </div>
+          <div class="spinner-row">
+            <div class="spinner-group">
+              <label class="spinner-label">Columns</label>
+              <div class="spinner">
+                <button class="spinner-btn" data-action="dec" data-target="columns">-</button>
+                <span class="spinner-value" id="columns">4</span>
+                <button class="spinner-btn" data-action="inc" data-target="columns">+</button>
+              </div>
+            </div>
+            <div class="spinner-group">
+              <label class="spinner-label">Rows</label>
+              <div class="spinner">
+                <button class="spinner-btn" data-action="dec" data-target="rows">-</button>
+                <span class="spinner-value" id="rows">4</span>
+                <button class="spinner-btn" data-action="inc" data-target="rows">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="spinner-row">
+            <div class="spinner-group">
+              <label class="spinner-label">Frame Width (px)</label>
+              <div class="spinner">
+                <button class="spinner-btn" data-action="dec" data-target="frameWidth">-</button>
+                <span class="spinner-value" id="frameWidth">-</span>
+                <button class="spinner-btn" data-action="inc" data-target="frameWidth">+</button>
+              </div>
+            </div>
+            <div class="spinner-group">
+              <label class="spinner-label">Frame Height (px)</label>
+              <div class="spinner">
+                <button class="spinner-btn" data-action="dec" data-target="frameHeight">-</button>
+                <span class="spinner-value" id="frameHeight">-</span>
+                <button class="spinner-btn" data-action="inc" data-target="frameHeight">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="spinner-row single">
+            <div class="spinner-group full">
+              <label class="spinner-label">Active Frames</label>
+              <div class="spinner wide">
+                <button class="spinner-btn" data-action="dec" data-target="activeFrames">-</button>
+                <span class="spinner-value" id="activeFrames">16</span>
+                <button class="spinner-btn" data-action="inc" data-target="activeFrames">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="total-slots">Total grid slots: <span id="totalSlots">16</span></div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            ANIMATION
+          </div>
+          <div class="spinner-row">
+            <div class="spinner-group full">
+              <div class="spinner-label-row">
+                <label class="spinner-label">Frame Rate (FPS)</label>
+                <span class="fps-value" id="fpsDisplay">8</span>
+              </div>
+              <div class="spinner wide">
+                <button class="spinner-btn" data-action="dec" data-target="fps">-</button>
+                <span class="spinner-value" id="fps">8</span>
+                <button class="spinner-btn" data-action="inc" data-target="fps">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="option-row">
+            <label class="toggle-label">Loop Animation</label>
+            <div class="toggle active" data-toggle="loopAnimation">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+          <div class="option-row">
+            <label class="toggle-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" opacity="0.3"/><circle cx="12" cy="12" r="10"/></svg>
+              Onion Skinning
+            </label>
+            <div class="toggle" data-toggle="onionSkin">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+            PREVIEW
+          </div>
+          <label class="spinner-label">Canvas Background</label>
+          <p class="preview-hint">Affects the live canvas and preview only.</p>
+          <div class="color-picker-row">
+            <input type="color" value="#0f1115" class="color-input" id="canvasBgColor">
+            <div class="color-presets">
+              <button class="color-preset" style="background:#0f1115" data-color="#0f1115"></button>
+              <button class="color-preset" style="background:#1c1e26" data-color="#1c1e26"></button>
+              <button class="color-preset" style="background:#ffffff" data-color="#ffffff"></button>
+              <button class="color-preset" style="background:#0ea5e9" data-color="#0ea5e9"></button>
+              <button class="color-preset" style="background:#f97316" data-color="#f97316"></button>
+              <button class="color-preset" style="background:#22c55e" data-color="#22c55e"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Tab -->
+      <div class="right-tab-content" id="exportTab">
+        <div class="settings-section">
+          <h3 class="export-heading">Export Animation</h3>
+          <p class="export-desc">Choose your export format and settings below.</p>
+
+          <div class="export-formats">
+            <label class="export-format active">
+              <input type="radio" name="exportFormat" value="gif" checked>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 7h5M17 17h5"/></svg>
+              GIF Animation
+            </label>
+            <label class="export-format">
+              <input type="radio" name="exportFormat" value="zip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 3v12"/><path d="M8 11h8l-4 4-4-4z" fill="currentColor"/></svg>
+              ZIP (Frames)
+            </label>
+            <label class="export-format">
+              <input type="radio" name="exportFormat" value="png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Full Sheet (PNG)
+            </label>
+            <label class="export-format">
+              <input type="radio" name="exportFormat" value="frame">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              Current Frame
+            </label>
+            <label class="export-format">
+              <input type="radio" name="exportFormat" value="apng">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="12" cy="12" r="5"/><path d="M12 7v5l3 3"/></svg>
+              APNG
+            </label>
+            <label class="export-format">
+              <input type="radio" name="exportFormat" value="json_atlas">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+              JSON Atlas
+            </label>
+            <label class="export-format">
+              <input type="radio" name="exportFormat" value="css">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16l-2 14-6 2-6-2L4 3z"/><path d="M8 8h8M8.5 12h7l-.5 4-3 1-3-1-.2-2"/></svg>
+              CSS Anim
+            </label>
+          </div>
+
+          <div class="export-scope">
+            <label class="scope-option active">
+              <input type="radio" name="exportScope" value="all" checked>
+              All Frames
+            </label>
+            <label class="scope-option">
+              <input type="radio" name="exportScope" value="custom">
+              Custom Range
+            </label>
+          </div>
+
+          <!-- Custom Range Inputs -->
+          <div class="custom-range-inputs hidden" id="customRangeInputs">
+            <div class="range-input-row">
+              <label class="spinner-label">From Frame</label>
+              <input type="number" class="text-input range-num" id="rangeFrom" value="1" min="1">
+            </div>
+            <div class="range-input-row">
+              <label class="spinner-label">To Frame</label>
+              <input type="number" class="text-input range-num" id="rangeTo" value="16" min="1">
+            </div>
+          </div>
+
+          <!-- JSON Atlas Options (shown when json_atlas selected) -->
+          <div class="json-atlas-options hidden" id="jsonAtlasOptions">
+            <div class="section-label">ATLAS FORMAT</div>
+            <div class="atlas-format-selector">
+              <button class="atlas-fmt-btn active" data-format="generic">Generic JSON</button>
+              <button class="atlas-fmt-btn" data-format="unity">Unity</button>
+              <button class="atlas-fmt-btn" data-format="godot">Godot</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="toggle-label">Remove Background</label>
+            <div class="toggle" data-toggle="removeBg">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+
+          <div class="export-filename">
+            <label class="spinner-label">File Name</label>
+            <input type="text" class="text-input" value="sprite_animation" id="fileName">
+          </div>
+
+          <button class="btn btn-export" id="exportBtn">Export GIF</button>
+          <div class="export-progress" id="exportProgress">
+            <div class="export-progress-bar"><div class="export-progress-fill" id="exportProgressFill"></div></div>
+            <span class="export-progress-text" id="exportProgressText">0%</span>
+          </div>
+          <p class="export-info" id="exportInfo">Animated GIF at <span id="exportFps">8</span> FPS</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- BOTTOM TIMELINE -->
+  <div class="timeline" id="timeline">
+    <div class="timeline-controls">
+      <button class="timeline-btn" id="skipStart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+      <button class="timeline-btn" id="prevFrame">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/></svg>
+      </button>
+      <button class="timeline-play" id="playBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </button>
+      <button class="timeline-btn" id="nextFrame">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/></svg>
+      </button>
+      <button class="timeline-btn" id="skipEnd">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+      <select class="playback-mode-select" id="playbackMode" title="Playback Mode">
+        <option value="forward">Forward</option>
+        <option value="reverse">Reverse</option>
+        <option value="pingpong">Ping-Pong</option>
+      </select>
+    </div>
+    <div class="scene-timeline-container" id="sceneTimelineContainer">
+      <!-- Scene rows rendered by JS -->
+    </div>
+    <div class="scene-timeline-actions">
+      <button class="btn btn-sm btn-outline" id="addSceneBtn" title="Add new scene">+ Add Scene</button>
+      <button class="btn btn-sm btn-outline" id="dupGroupBtn" title="Duplicate all scenes as a new group" style="margin-left:4px;">⊕ Dup Group</button>
+      <select class="playback-mode-select" id="masterPlayMode" title="Scene playback mode">
+        <option value="all">All Scenes</option>
+        <option value="single">Active Scene Only</option>
+      </select>
+    </div>
+    <div class="timeline-info">
+      <div class="frame-info">
+        <span class="frame-label">FRAME:</span>
+        <span class="frame-current" id="currentFrame">1</span>
+        <span class="frame-separator">/</span>
+        <span class="frame-total" id="totalFrames">16</span>
+      </div>
+      <div class="time-info">
+        <span class="time-label">TIME:</span>
+        <span class="time-value" id="currentTime">0.00s</span>
+      </div>
+      <div class="scene-info-badge" id="sceneInfoBadge">
+        <span class="scene-info-label">SCENE:</span>
+        <span class="scene-info-name" id="sceneInfoName">Scene 1</span>
+      </div>
+      <button class="timeline-collapse" id="collapseTimeline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 15 12 9 18 15"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scene Edit Popup -->
+  <div class="scene-edit-popup hidden" id="sceneEditPopup">
+    <div class="popup-title">Edit Scene Range</div>
+    <label>From: <input type="number" id="sceneEditFrom" min="1" class="tag-num-input"></label>
+    <label>To: <input type="number" id="sceneEditTo" min="1" class="tag-num-input"></label>
+    <div style="display:flex;gap:4px;margin-top:6px;">
+      <button class="btn btn-sm btn-outline" id="sceneEditCancel">Cancel</button>
+      <button class="btn btn-sm btn-primary" id="sceneEditSave">Save</button>
+    </div>
+  </div>
+
+  <!-- Per-Frame Duration Popup -->
+  <div class="frame-duration-popup hidden" id="frameDurationPopup">
+    <div class="popup-title">Frame Duration</div>
+    <div class="duration-options">
+      <button class="duration-btn" data-mult="0.5">0.5×</button>
+      <button class="duration-btn active" data-mult="1">1×</button>
+      <button class="duration-btn" data-mult="1.5">1.5×</button>
+      <button class="duration-btn" data-mult="2">2×</button>
+      <button class="duration-btn" data-mult="3">3×</button>
+      <button class="duration-btn" data-mult="4">4×</button>
+    </div>
+  </div>
+
+  <!-- Animation Tag Creator Popup -->
+  <div class="tag-creator-popup hidden" id="tagCreatorPopup">
+    <div class="popup-title">Create Animation Tag</div>
+    <div class="tag-form">
+      <input type="text" id="tagName" placeholder="Tag name" class="tag-input">
+      <div class="tag-form-row">
+        <label>From: <input type="number" id="tagFrom" min="1" value="1" class="tag-num-input"></label>
+        <label>To: <input type="number" id="tagTo" min="1" value="1" class="tag-num-input"></label>
+      </div>
+      <div class="tag-form-row">
+        <label>Color: <input type="color" id="tagColor" value="#7c3aed" class="tag-color-input"></label>
+        <label>Dir:
+          <select id="tagDirection" class="tag-select">
+            <option value="forward">Forward</option>
+            <option value="reverse">Reverse</option>
+            <option value="pingpong">Ping-Pong</option>
+          </select>
+        </label>
+      </div>
+      <div class="tag-form-actions">
+        <button class="btn btn-sm btn-outline" id="tagCancel">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="tagSave">Save Tag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color Ramp Popup -->
+  <div class="color-ramp-popup hidden" id="colorRampPopup">
+    <div class="popup-title">Color Ramp</div>
+    <div class="ramp-form">
+      <div class="ramp-row">
+        <label>Start: <input type="color" id="rampStart" value="#000000" class="ramp-color-input"></label>
+        <label>End: <input type="color" id="rampEnd" value="#ffffff" class="ramp-color-input"></label>
+      </div>
+      <div class="ramp-row">
+        <label>Steps: <input type="number" id="rampSteps" min="3" max="16" value="6" class="tag-num-input"></label>
+      </div>
+      <div class="ramp-preview" id="rampPreview"></div>
+      <div class="tag-form-actions">
+        <button class="btn btn-sm btn-outline" id="rampCancel">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="rampApply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outline Generator Popup -->
+  <div class="outline-popup hidden" id="outlinePopup">
+    <div class="popup-title">Add Outline</div>
+    <div class="outline-form">
+      <div class="ramp-row">
+        <label>Color: <input type="color" id="outlineColor" value="#000000" class="ramp-color-input"></label>
+        <label>Width: <input type="number" id="outlineWidth" min="1" max="4" value="1" class="tag-num-input"></label>
+      </div>
+      <div class="ramp-row">
+        <label>Type:
+          <select id="outlineType" class="tag-select">
+            <option value="outer">Outer</option>
+            <option value="inner">Inner</option>
+          </select>
+        </label>
+        <label style="font-size:11px;"><input type="checkbox" id="outlineAllFrames"> All Frames</label>
+      </div>
+      <div class="tag-form-actions">
+        <button class="btn btn-sm btn-outline" id="outlineCancel">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="outlineApply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resize Sprite Popup -->
+  <div class="resize-popup hidden" id="resizePopup">
+    <div class="popup-title">Resize Sprite</div>
+    <div class="resize-form">
+      <div class="ramp-row">
+        <label>Width: <input type="number" id="resizeWidth" min="1" max="1024" value="64" class="tag-num-input"></label>
+        <label>Height: <input type="number" id="resizeHeight" min="1" max="1024" value="64" class="tag-num-input"></label>
+      </div>
+      <div class="ramp-row">
+        <label style="font-size:11px;"><input type="checkbox" id="resizeConstrain" checked> Constrain Proportions</label>
+      </div>
+      <div class="ramp-row">
+        <label>Method:
+          <select id="resizeMethod" class="tag-select">
+            <option value="nearest">Nearest Neighbor</option>
+            <option value="bilinear">Bilinear</option>
+          </select>
+        </label>
+      </div>
+      <div class="tag-form-actions">
+        <button class="btn btn-sm btn-outline" id="resizeCancel">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="resizeApply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trim Popup -->
+  <div class="trim-popup hidden" id="trimPopup">
+    <div class="popup-title">Trim to Content</div>
+    <div class="trim-form">
+      <div class="ramp-row">
+        <label>Padding:
+          <select id="trimPadding" class="tag-select">
+            <option value="0">0 px</option>
+            <option value="1">1 px</option>
+            <option value="2">2 px</option>
+            <option value="4">4 px</option>
+          </select>
+        </label>
+      </div>
+      <div class="tag-form-actions">
+        <button class="btn btn-sm btn-outline" id="trimCancel">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="trimApply">Trim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference Image Overlay Controls -->
+  <div class="ref-overlay-popup hidden" id="refOverlayPopup">
+    <div class="popup-title">Reference Overlay</div>
+    <div class="ref-overlay-form">
+      <button class="btn btn-sm btn-outline" id="refOverlayLoad" style="width:100%;margin-bottom:8px;">Load Image</button>
+      <input type="file" id="refOverlayFileInput" accept="image/*" style="display:none;">
+      <div class="ramp-row">
+        <label>Opacity: <input type="range" id="refOverlayOpacity" min="10" max="90" value="40" class="fx-slider" style="width:100px;"></label>
+        <span id="refOverlayOpacityVal" style="font-size:11px;color:var(--text-muted);">40%</span>
+      </div>
+      <div class="ramp-row">
+        <label style="font-size:11px;"><input type="checkbox" id="refOverlayToggle"> Show Overlay</label>
+        <button class="btn btn-sm btn-outline" id="refOverlayRemove">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pivot Point Popup -->
+  <div class="pivot-popup hidden" id="pivotPopup">
+    <div class="popup-title">Sprite Pivot Point</div>
+    <div class="pivot-form">
+      <div class="pivot-grid" id="pivotGrid">
+        <button class="pivot-preset" data-px="0" data-py="0" title="Top-Left">&#9679;</button>
+        <button class="pivot-preset" data-px="0.5" data-py="0" title="Top-Center">&#9679;</button>
+        <button class="pivot-preset" data-px="1" data-py="0" title="Top-Right">&#9679;</button>
+        <button class="pivot-preset" data-px="0" data-py="0.5" title="Middle-Left">&#9679;</button>
+        <button class="pivot-preset active" data-px="0.5" data-py="0.5" title="Center">&#9679;</button>
+        <button class="pivot-preset" data-px="1" data-py="0.5" title="Middle-Right">&#9679;</button>
+        <button class="pivot-preset" data-px="0" data-py="1" title="Bottom-Left">&#9679;</button>
+        <button class="pivot-preset" data-px="0.5" data-py="1" title="Bottom-Center">&#9679;</button>
+        <button class="pivot-preset" data-px="1" data-py="1" title="Bottom-Right">&#9679;</button>
+      </div>
+      <div class="ramp-row" style="margin-top:8px;">
+        <label style="font-size:11px;"><input type="checkbox" id="pivotShowToggle" checked> Show on Canvas</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drop zone overlay -->
+  <!-- Live Preview (fixed, draggable, always on top) -->
+  <div class="live-preview" id="livePreview">
+    <div class="live-preview-header" id="livePreviewHeader">
+      <span class="live-preview-title">
+        <span class="drag-grip" title="Drag to move">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        LIVE PREVIEW
+      </span>
+      <div class="live-preview-controls">
+        <button class="preview-ctrl" id="minimizePreview">&mdash;</button>
+        <button class="preview-ctrl" id="closePreview">&times;</button>
+      </div>
+    </div>
+    <div class="live-preview-canvas" id="previewCanvas">
+      <canvas id="previewCanvasEl" width="200" height="200" style="image-rendering:pixelated;image-rendering:crisp-edges;"></canvas>
+    </div>
+    <div class="live-preview-footer" style="display:flex;align-items:center;gap:6px;padding:4px 8px;background:rgba(0,0,0,.4);font-size:10px;color:#aaa;border-top:1px solid rgba(255,255,255,.07);">
+      <span id="previewFpsDisplay" style="min-width:38px;">8 FPS</span>
+      <input type="range" id="previewZoomRange" min="0.25" max="4" step="0.25" value="1" style="flex:1;accent-color:#7c3aed;height:2px;">
+      <span id="previewZoomLabel" style="min-width:24px;text-align:right;">1×</span>
+    </div>
+    <div class="live-preview-resize" id="livePreviewResize"></div>
+  </div>
+
+  <div class="drop-zone-overlay" id="dropZone">
+    <div class="drop-text">Drop sprite sheet here</div>
+  </div>
+
+  <!-- Canvas Context Menu -->
+  <div class="context-menu hidden" id="canvasContextMenu" style="position:fixed;z-index:9999;background:#1a1d23;border:1px solid #2d3139;border-radius:8px;padding:4px;min-width:160px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;">
+    <button class="ctx-item" id="ctxCopyFrame" style="display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;background:none;border:none;color:#e2e8f0;font-size:12px;cursor:pointer;border-radius:4px;text-align:left;" onmouseover="this.style.background='#2d3139'" onmouseout="this.style.background='none'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy Frame
+    </button>
+    <button class="ctx-item" id="ctxPasteFrame" style="display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;background:none;border:none;color:#e2e8f0;font-size:12px;cursor:pointer;border-radius:4px;text-align:left;" onmouseover="this.style.background='#2d3139'" onmouseout="this.style.background='none'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      Paste Frame
+    </button>
+    <button class="ctx-item" id="ctxDupFrameNext" style="display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;background:none;border:none;color:#e2e8f0;font-size:12px;cursor:pointer;border-radius:4px;text-align:left;" onmouseover="this.style.background='#2d3139'" onmouseout="this.style.background='none'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M22 22L17 17"/><path d="M13 9h6M16 6v6"/></svg>
+      Dup → Next Frame
+    </button>
+    <div style="height:1px;background:#2d3139;margin:3px 0;"></div>
+    <button class="ctx-item" id="ctxClearFrame" style="display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;background:none;border:none;color:#f87171;font-size:12px;cursor:pointer;border-radius:4px;text-align:left;" onmouseover="this.style.background='#2d3139'" onmouseout="this.style.background='none'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      Clear Frame
+    </button>
+  </div>
+
+  <!-- Shortcut toast -->
+  <div class="shortcut-toast" id="shortcutToast"></div>
+
+  <!-- Test Environment View (full-screen overlay) -->
+  <section class="test-env-view hidden" id="testEnvView">
+    <!-- Left Control Panel -->
+    <aside class="test-env-left">
+      <div class="test-env-panel-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="18" cy="12" r="1.5"/></svg>
+        <span>Test Environment</span>
+      </div>
+
+      <!-- Character Setup -->
+      <details class="test-section" open>
+        <summary class="test-section-title">Character Setup</summary>
+        <div class="test-section-body">
+          <button class="btn btn-sm btn-primary" id="teLoadSprite" style="width:100%;margin-bottom:8px;">Load from Workspace</button>
+          <div class="test-anim-states">
+            <div class="test-anim-row"><label>Idle</label><input type="number" class="test-num" id="teIdleFrom" value="1" min="1">–<input type="number" class="test-num" id="teIdleTo" value="4" min="1"></div>
+            <div class="test-anim-row"><label>Run</label><input type="number" class="test-num" id="teRunFrom" value="5" min="1">–<input type="number" class="test-num" id="teRunTo" value="8" min="1"></div>
+            <div class="test-anim-row"><label>Jump</label><input type="number" class="test-num" id="teJumpFrom" value="9" min="1">–<input type="number" class="test-num" id="teJumpTo" value="10" min="1"></div>
+            <div class="test-anim-row"><label>Attack</label><input type="number" class="test-num" id="teAtkFrom" value="11" min="1">–<input type="number" class="test-num" id="teAtkTo" value="14" min="1"></div>
+            <div class="test-anim-row"><label>Hurt</label><input type="number" class="test-num" id="teHurtFrom" value="15" min="1">–<input type="number" class="test-num" id="teHurtTo" value="16" min="1"></div>
+          </div>
+          <div class="test-row" style="margin-top:8px;">
+            <label>Scale</label>
+            <select class="test-select" id="teScale"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x</option><option value="4">4x</option></select>
+            <label style="margin-left:8px;"><input type="checkbox" id="teFlipH"> Flip H</label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Physics -->
+      <details class="test-section" open>
+        <summary class="test-section-title">Physics</summary>
+        <div class="test-section-body">
+          <div class="test-slider-row"><label>Gravity</label><input type="range" id="teGravity" min="0" max="2000" value="980"><span class="test-val" id="teGravityVal">980</span></div>
+          <div class="test-slider-row"><label>Jump Force</label><input type="range" id="teJumpForce" min="0" max="1000" value="400"><span class="test-val" id="teJumpForceVal">400</span></div>
+          <div class="test-slider-row"><label>Move Speed</label><input type="range" id="teMoveSpeed" min="0" max="500" value="200"><span class="test-val" id="teMoveSpeedVal">200</span></div>
+          <div class="test-slider-row"><label>Friction</label><input type="range" id="teFriction" min="0" max="100" value="85"><span class="test-val" id="teFrictionVal">0.85</span></div>
+          <div class="test-slider-row"><label>Air Control</label><input type="range" id="teAirControl" min="0" max="100" value="30"><span class="test-val" id="teAirControlVal">0.30</span></div>
+        </div>
+      </details>
+
+      <!-- Environment -->
+      <details class="test-section">
+        <summary class="test-section-title">Environment</summary>
+        <div class="test-section-body">
+          <div class="test-slider-row"><label>Ground Level</label><input type="range" id="teGroundLevel" min="50" max="95" value="85"><span class="test-val" id="teGroundLevelVal">85%</span></div>
+          <div class="test-row" style="gap:6px;">
+            <button class="btn btn-sm btn-outline" id="teAddPlatform">+ Platform</button>
+            <button class="btn btn-sm btn-outline" id="teClearPlatforms">Clear</button>
+          </div>
+          <div class="test-row" style="margin-top:6px;">
+            <label>BG Color</label>
+            <input type="color" id="teBgColor" value="#1a1a2e" class="test-color-input">
+            <label style="margin-left:8px;"><input type="checkbox" id="teParallax"> Stars</label>
+          </div>
+          <div class="test-row" style="margin-top:6px;">
+            <label><input type="checkbox" id="teShowGrid"> Grid</label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Combat -->
+      <details class="test-section">
+        <summary class="test-section-title">Combat</summary>
+        <div class="test-section-body">
+          <div class="test-row">
+            <label>Hitbox W</label><input type="number" class="test-num" id="teHitW" value="30" min="5" max="100">
+            <label>H</label><input type="number" class="test-num" id="teHitH" value="20" min="5" max="100">
+          </div>
+          <div class="test-row" style="gap:6px;margin-top:6px;">
+            <button class="btn btn-sm btn-outline" id="teSpawnEnemy">+ Enemy</button>
+            <button class="btn btn-sm btn-outline" id="teClearEnemies">Clear</button>
+          </div>
+          <div class="test-row" style="margin-top:6px;">
+            <label><input type="checkbox" id="teShowHitboxes"> Show Hitboxes</label>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <!-- Game Canvas (center) -->
+    <div class="test-env-center">
+      <canvas id="testEnvCanvas" width="800" height="450"></canvas>
+      <!-- Bottom Toolbar -->
+      <div class="test-env-toolbar">
+        <button class="btn btn-sm btn-primary" id="tePlayPause">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Play
+        </button>
+        <button class="btn btn-sm btn-outline" id="teReset">Reset</button>
+        <button class="btn btn-sm btn-outline" id="teRecord" disabled title="Coming soon">Rec</button>
+        <div class="test-toolbar-sep"></div>
+        <label class="test-toolbar-label">Speed</label>
+        <select class="test-select" id="teSpeed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+        <div class="test-toolbar-sep"></div>
+        <label class="test-toolbar-label">Zoom</label>
+        <select class="test-select" id="teZoom"><option value="0.5">50%</option><option value="1" selected>100%</option><option value="2">200%</option></select>
+      </div>
+    </div>
+
+    <!-- Right Debug Panel -->
+    <aside class="test-env-right">
+      <div class="test-debug-section">
+        <div class="test-debug-title">Debug Info</div>
+        <div class="test-debug-grid">
+          <span>Position</span><span id="teDbgPos">0, 0</span>
+          <span>Velocity</span><span id="teDbgVel">0, 0</span>
+          <span>State</span><span id="teDbgState">idle</span>
+          <span>Frame</span><span id="teDbgFrame">1</span>
+          <span>FPS</span><span id="teDbgFps">60</span>
+          <span>Grounded</span><span id="teDbgGround">false</span>
+        </div>
+      </div>
+
+      <div class="test-debug-section">
+        <div class="test-debug-title">Animation States</div>
+        <div class="test-states-list" id="teStatesList">
+          <div class="test-state-item active" data-st="idle"><span class="test-state-dot"></span>Idle</div>
+          <div class="test-state-item" data-st="run"><span class="test-state-dot"></span>Run</div>
+          <div class="test-state-item" data-st="jump"><span class="test-state-dot"></span>Jump</div>
+          <div class="test-state-item" data-st="fall"><span class="test-state-dot"></span>Fall</div>
+          <div class="test-state-item" data-st="attack"><span class="test-state-dot"></span>Attack</div>
+          <div class="test-state-item" data-st="hurt"><span class="test-state-dot"></span>Hurt</div>
+        </div>
+      </div>
+
+      <div class="test-debug-section">
+        <div class="test-debug-title">Input</div>
+        <div class="test-keys-display" id="teKeysDisplay">
+          <div class="test-key-row"><span class="test-key" data-k="w">W</span></div>
+          <div class="test-key-row"><span class="test-key" data-k="a">A</span><span class="test-key" data-k="s">S</span><span class="test-key" data-k="d">D</span></div>
+          <div class="test-key-row"><span class="test-key test-key-wide" data-k="space">SPACE</span><span class="test-key" data-k="z">Z</span></div>
+        </div>
+      </div>
+
+      <div class="test-debug-section" style="flex:1;min-height:0;">
+        <div class="test-debug-title">Event Log</div>
+        <div class="test-event-log" id="teEventLog"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Footer attribution -->
+  <footer class="site-footer">
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">
+      Created with Perplexity Computer
+    </a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="./app.js"></script>
+
+  <!-- TILEMAP BUILDER VIEW -->
+  <section class="test-env-view hidden" id="tilemapView" style="display:none;flex-direction:row">
+    <div style="width:200px;background:#1e293b;border-right:1px solid #374151;display:flex;flex-direction:column;overflow:hidden">
+      <div style="padding:12px;border-bottom:1px solid #374151;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-weight:700;font-size:13px;color:#e2e8f0">Tilemap Builder</span>
+        <button id="tilemapCloseBtn" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:18px">×</button>
+      </div>
+      <!-- Tile Palette -->
+      <div style="padding:8px;border-bottom:1px solid #374151">
+        <div style="font-size:10px;color:#64748b;margin-bottom:6px;font-weight:600">TILE PALETTE</div>
+        <div id="tilemapPalette" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-height:200px;overflow-y:auto"></div>
+      </div>
+      <!-- Tools -->
+      <div style="padding:8px;border-bottom:1px solid #374151">
+        <div style="font-size:10px;color:#64748b;margin-bottom:6px;font-weight:600">TOOLS</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+          <button class="tm-tool-btn active" data-tmtool="paint" style="padding:5px;border-radius:4px;font-size:11px;cursor:pointer;background:rgba(124,58,237,0.3);border:1px solid #7c3aed;color:#a78bfa">✏ Paint</button>
+          <button class="tm-tool-btn" data-tmtool="erase" style="padding:5px;border-radius:4px;font-size:11px;cursor:pointer;background:#1e293b;border:1px solid #374151;color:#94a3b8">⬜ Erase</button>
+          <button class="tm-tool-btn" data-tmtool="fill" style="padding:5px;border-radius:4px;font-size:11px;cursor:pointer;background:#1e293b;border:1px solid #374151;color:#94a3b8">🪣 Fill</button>
+          <button class="tm-tool-btn" data-tmtool="select" style="padding:5px;border-radius:4px;font-size:11px;cursor:pointer;background:#1e293b;border:1px solid #374151;color:#94a3b8">⬚ Select</button>
+        </div>
+      </div>
+      <!-- Grid Config -->
+      <div style="padding:8px;border-bottom:1px solid #374151">
+        <div style="font-size:10px;color:#64748b;margin-bottom:6px;font-weight:600">GRID CONFIG</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8">
+          <label>Cols: <input type="number" id="tmCols" value="20" min="5" max="100" style="width:50px;background:#0f172a;border:1px solid #374151;color:#e2e8f0;border-radius:4px;padding:2px 4px"></label>
+          <label>Rows: <input type="number" id="tmRows" value="15" min="5" max="100" style="width:50px;background:#0f172a;border:1px solid #374151;color:#e2e8f0;border-radius:4px;padding:2px 4px"></label>
+          <label>Cell: <input type="number" id="tmCellSize" value="32" min="8" max="128" style="width:50px;background:#0f172a;border:1px solid #374151;color:#e2e8f0;border-radius:4px;padding:2px 4px">px</label>
+          <button class="btn btn-sm btn-outline" id="tmResizeBtn" style="margin-top:4px">Resize Grid</button>
+        </div>
+      </div>
+      <!-- Layers -->
+      <div style="padding:8px;flex:1;overflow-y:auto">
+        <div style="font-size:10px;color:#64748b;margin-bottom:6px;font-weight:600">LAYERS</div>
+        <div id="tilemapLayerList" style="display:flex;flex-direction:column;gap:4px"></div>
+        <button class="btn btn-sm btn-outline" id="tmAddLayerBtn" style="width:100%;margin-top:6px">+ Layer</button>
+      </div>
+    </div>
+    <!-- Canvas Area -->
+    <div style="flex:1;position:relative;overflow:hidden">
+      <canvas id="tilemapCanvas" style="cursor:crosshair"></canvas>
+      <!-- Toolbar -->
+      <div style="position:absolute;top:0;left:0;right:0;background:rgba(15,23,42,0.9);padding:8px 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #374151">
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#94a3b8;cursor:pointer">
+          <input type="checkbox" id="tmShowGrid" checked style="accent-color:#7c3aed"> Grid
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#94a3b8;cursor:pointer">
+          <input type="checkbox" id="tmShowCollision" style="accent-color:#ef4444"> Collision
+        </label>
+        <button class="btn btn-sm btn-outline" id="tmUndoBtn">↩ Undo</button>
+        <button class="btn btn-sm btn-outline" id="tmRedoBtn">↪ Redo</button>
+        <button class="btn btn-sm btn-outline" id="tmClearBtn">Clear</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-sm btn-outline" id="tmExportPngBtn">Export PNG</button>
+        <button class="btn btn-sm btn-outline" id="tmExportJsonBtn">Export JSON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTI-DIRECTION PREVIEW PANEL (floating) -->
+  <div id="multiDirPanel" style="display:none;position:fixed;top:80px;right:20px;z-index:300;background:#1e293b;border:1px solid #7c3aed;border-radius:8px;padding:0;width:280px;box-shadow:0 4px 20px rgba(0,0,0,0.5)">
+    <div id="multiDirHeader" style="cursor:move;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #374151">
+      <span style="font-size:11px;font-weight:700;color:#a78bfa">⬟ Multi-Direction Preview</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button id="multiDir2Btn" class="md-mode-btn" style="font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid #7c3aed;background:rgba(124,58,237,0.3);color:#a78bfa;cursor:pointer">2-Dir</button>
+        <button id="multiDir4Btn" class="md-mode-btn" style="font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#64748b;cursor:pointer">4-Dir</button>
+        <button id="multiDirClose" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:16px;padding:0 4px">×</button>
+      </div>
+    </div>
+    <div id="multiDirGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px">
+      <div style="text-align:center">
+        <canvas class="dir-canvas" data-dir="0" width="110" height="110" style="border:1px solid #374151;border-radius:4px;image-rendering:pixelated"></canvas>
+        <div style="font-size:10px;color:#64748b;margin-top:3px">→ Right</div>
+      </div>
+      <div style="text-align:center">
+        <canvas class="dir-canvas" data-dir="1" width="110" height="110" style="border:1px solid #374151;border-radius:4px;image-rendering:pixelated;transform:scaleX(-1)"></canvas>
+        <div style="font-size:10px;color:#64748b;margin-top:3px">← Left</div>
+      </div>
+      <div style="text-align:center" id="mdPane2">
+        <canvas class="dir-canvas" data-dir="2" width="110" height="110" style="border:1px solid #374151;border-radius:4px;image-rendering:pixelated"></canvas>
+        <div style="font-size:10px;color:#64748b;margin-top:3px">↑ Up</div>
+      </div>
+      <div style="text-align:center" id="mdPane3">
+        <canvas class="dir-canvas" data-dir="3" width="110" height="110" style="border:1px solid #374151;border-radius:4px;image-rendering:pixelated"></canvas>
+        <div style="font-size:10px;color:#64748b;margin-top:3px">↓ Down</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NORMAL MAP PANEL (floating) -->
+  <div id="normalMapPanel" style="display:none;position:fixed;bottom:80px;right:20px;z-index:300;background:#1e293b;border:1px solid #0891b2;border-radius:8px;padding:0;width:240px;box-shadow:0 4px 20px rgba(0,0,0,0.5)">
+    <div style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #374151">
+      <span style="font-size:11px;font-weight:700;color:#67e8f9">⬡ Normal Map Preview</span>
+      <button id="normalMapClose" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:16px">×</button>
+    </div>
+    <div style="padding:10px;display:flex;flex-direction:column;gap:8px">
+      <canvas id="normalMapCanvas" width="200" height="200" style="width:100%;border:1px solid #374151;border-radius:4px;image-rendering:pixelated;cursor:crosshair"></canvas>
+      <div style="font-size:10px;color:#64748b">Move mouse over canvas to rotate light</div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:11px;color:#94a3b8">
+        Light Color: <input type="color" id="normalMapLightColor" value="#ffffff" style="width:36px;height:24px;border:none;background:none">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8">
+        Ambient: <input type="range" id="normalMapAmbient" min="0" max="100" value="30" style="accent-color:#0891b2">
+      </label>
+      <div style="display:flex;gap:6px">
+        <button class="nm-view-btn active" data-nmview="lit" style="flex:1;font-size:10px;padding:4px;border-radius:4px;border:1px solid #0891b2;background:rgba(8,145,178,0.2);color:#67e8f9;cursor:pointer">Lit</button>
+        <button class="nm-view-btn" data-nmview="normal" style="flex:1;font-size:10px;padding:4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#64748b;cursor:pointer">Normal</button>
+        <button class="nm-view-btn" data-nmview="split" style="flex:1;font-size:10px;padding:4px;border-radius:4px;border:1px solid #374151;background:#1e293b;color:#64748b;cursor:pointer">Split</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR PALETTE SWAPPER PANEL (floating) -->
+  <div id="paletteSwapPanel" style="display:none;position:fixed;top:80px;left:110px;z-index:300;background:#1e293b;border:1px solid #374151;border-radius:8px;padding:0;width:260px;box-shadow:0 4px 20px rgba(0,0,0,0.5)">
+    <div id="paletteSwapHeader" style="cursor:move;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #374151">
+      <span style="font-size:11px;font-weight:700;color:#f59e0b">🎨 Palette Swapper</span>
+      <button id="paletteSwapClose" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:16px">×</button>
+    </div>
+    <div style="padding:10px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:10px;color:#64748b;font-weight:600">SPRITE COLORS (click to swap)</div>
+      <div id="extractedSwatchGrid" style="display:flex;flex-wrap:wrap;gap:4px;min-height:36px"></div>
+      <div id="swapEditRow" style="display:none;background:#0f172a;border-radius:6px;padding:8px;font-size:11px;color:#94a3b8">
+        <div style="margin-bottom:6px">Replace <span id="swapFromColor" style="font-weight:700;font-family:monospace">#ffffff</span> with:</div>
+        <input type="color" id="swapToColor" value="#ff0000" style="width:100%;height:32px;border:none;background:none;cursor:pointer">
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn btn-sm btn-outline" id="swapAddBtn" style="flex:1">Add Swap</button>
+          <button class="btn btn-sm btn-outline" id="swapCancelBtn" style="flex:1">Cancel</button>
+        </div>
+      </div>
+      <div id="swapListArea" style="max-height:100px;overflow-y:auto;font-size:11px"></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-outline" id="swapExtractBtn" style="flex:1">Re-Extract</button>
+        <button class="btn btn-sm btn-outline" id="swapClearBtn" style="flex:1">Clear Swaps</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-primary btn-sm" id="swapApplyBtn" style="flex:1">Apply Swaps</button>
+        <button class="btn btn-sm btn-outline" id="swapPreviewBtn" style="flex:1">Preview</button>
+      </div>
+      <div style="font-size:10px;color:#64748b;line-height:1.5">
+        Presets: 
+        <button class="swap-preset-btn" data-preset="redteam" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:10px;text-decoration:underline">Red Team</button> · 
+        <button class="swap-preset-btn" data-preset="blueteam" style="background:none;border:none;color:#60a5fa;cursor:pointer;font-size:10px;text-decoration:underline">Blue Team</button> · 
+        <button class="swap-preset-btn" data-preset="gold" style="background:none;border:none;color:#fbbf24;cursor:pointer;font-size:10px;text-decoration:underline">Gold</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HITBOX OVERLAY (added inside canvasContent via JS) -->
+
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
